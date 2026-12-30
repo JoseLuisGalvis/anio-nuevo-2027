@@ -1,0 +1,76 @@
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: #e9eefb;
+  font:
+    500 16px/1.3 system-ui,
+    sans-serif;
+}
+
+.escena {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none; /* en el celular, arrastrar lanza fuegos y no mueve la página */
+}
+
+.controles {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden; /* GSAP los muestra al final */
+  pointer-events: none; /* los huecos entre botones dejan pasar el clic al cielo */
+}
+
+.controles p {
+  margin: 0 8px 0 0;
+  text-shadow: 0 1px 8px #000;
+}
+
+.controles button {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #ffffff3d;
+  border-radius: 22px;
+  background: #060c1cb8;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.controles button:hover {
+  background: #1b2a4ccc;
+}
+
+.controles button:focus-visible {
+  outline: 2px solid #ffc861;
+  outline-offset: 3px;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .controles p {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  .controles button {
+    padding: 0 14px;
+  }
+}
