@@ -6,6 +6,7 @@ import { CONFIG } from "./config/escena";
 import { director } from "./config/director";
 import Controles from "./components/Controles";
 import Escena from "./components/Escena";
+import Firma from "./components/Firma";
 import "./App.css";
 
 gsap.registerPlugin(useGSAP, RoughEase);
@@ -126,7 +127,10 @@ export default function App() {
       >
         <Escena />
       </div>
-      <Controles alRepetir={() => guion.current.restart()} />
+      <div className="pie">
+        <Controles alRepetir={() => guion.current.restart()} />
+        <Firma />
+      </div>
     </main>
   );
 }
