@@ -11,13 +11,14 @@ import {
   RADIO,
   dibujarCartel,
 } from "../utils/dibujarCartel";
+import { cuantoVertical } from "../utils/pantalla";
 import { fragmentCartel, vertexCartel } from "../shaders/cartel";
 
 const DISTANCIA = 150; // detrás de la primera torre, delante de la ciudad
 
 function CartelListo({ texturas }) {
   const malla = useRef(null);
-  const { ancho, altoMax, centroX, centroY } = CONFIG.cartel;
+  const { cartel } = CONFIG;
 
   const uniforms = useMemo(
     () => ({
@@ -46,21 +47,25 @@ function CartelListo({ texturas }) {
     const aspecto = size.width / size.height;
     const mitadAlto = Math.tan(MathUtils.degToRad(camera.fov / 2)) * DISTANCIA;
     const mitadAncho = mitadAlto * aspecto;
-    const vertical = aspecto < 1; // celular parado
+
+    // Mezclamos la ubicación apaisada con la vertical
+    const v = cuantoVertical(aspecto);
+    const mezcla = (dato) =>
+      MathUtils.lerp(cartel[dato], cartel.vertical[dato], v);
 
     const w = Math.min(
-      mitadAncho * 2 * (vertical ? 0.94 : ancho),
-      mitadAlto * 2 * altoMax * (ANCHO / ALTO),
+      mitadAncho * 2 * mezcla("ancho"),
+      mitadAlto * 2 * cartel.altoMax * (ANCHO / ALTO),
     );
     const h = (w * ALTO) / ANCHO;
 
     // De "afuera, a la izquierda" hasta su lugar
     const afuera = -mitadAncho - w / 2 - 4;
-    const destino = vertical ? 0 : centroX * mitadAncho;
+    const destino = mezcla("centroX") * mitadAncho;
     const t = u.uTiempo.value;
     m.position.set(
       MathUtils.lerp(afuera, destino, director.cartel),
-      centroY * mitadAlto + Math.sin(t * 0.9) * 0.4,
+      mezcla("centroY") * mitadAlto + Math.sin(t * 0.9) * 0.4,
       -DISTANCIA,
     );
     m.position.applyMatrix4(camera.matrixWorld); // de coordenadas de cámara a mundo

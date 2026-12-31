@@ -13,6 +13,8 @@ export const CONFIG = {
     posicion: [0, 30, 30], // alta, casi a la altura de los cables
     mira: [0, 39, -70],
     fov: 50,
+    // En el celular parado: gira hacia el puente y abre el ángulo
+    vertical: { mira: [-25, 50, -70], fov: 75 },
   },
   agua: {
     color: "#01060f",
@@ -43,6 +45,7 @@ export const CONFIG = {
     altoMax: 0.44,
     centroX: 0.34, // 0 = centro exacto. Un poco a la derecha esquiva la torre
     centroY: 0.52, // 0 = mitad de la pantalla, 1 = borde superior
+    vertical: { ancho: 0.94, centroX: 0, centroY: 0.64 },
     colorTexto: "#e8d3b0",
     colorAnio: "#f0a02a",
     colorBorde1: "#2b62ff", // borde de "Feliz Año Nuevo"

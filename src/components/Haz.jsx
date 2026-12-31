@@ -3,6 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, Color, MathUtils } from "three";
 import { CONFIG } from "../config/escena";
 import { director } from "../config/director";
+import { bordesVisibles } from "../utils/pantalla";
 import { fragmentHaz, vertexHaz } from "../shaders/haz";
 
 const Z_HAZ = -216; // justo delante de la costa
@@ -30,10 +31,15 @@ export default function Haz() {
 
   useFrame(({ size, camera }, delta) => {
     // ¿Hasta dónde se ve hacia los costados? Depende de la forma de la pantalla
-    const mitad =
-      Math.tan(MathUtils.degToRad(camera.fov / 2)) * (size.width / size.height);
-    const limite = mitad + 0.2;
-    director.hazTan = MathUtils.lerp(-limite, limite, director.haz);
+    const { izquierda, derecha } = bordesVisibles(
+      camera,
+      size.width / size.height,
+    );
+    director.hazTan = MathUtils.lerp(
+      izquierda - 0.2,
+      derecha + 0.2,
+      director.haz,
+    );
 
     // 1) El rayo visible
     plano.current.position.x = director.hazTan * (camera.position.z - Z_HAZ);

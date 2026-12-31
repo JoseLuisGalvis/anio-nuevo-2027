@@ -4,6 +4,7 @@ import { AdditiveBlending, MathUtils, Vector3 } from "three";
 import { CONFIG } from "../config/escena";
 import { director } from "../config/director";
 import { crearPirotecnia } from "../utils/pirotecnia";
+import { bordesVisibles } from "../utils/pantalla";
 import { sonarEstallido } from "../utils/sonido";
 import { fragmentFuegos, vertexFuegos } from "../shaders/fuegos";
 
@@ -40,13 +41,15 @@ export default function Fuegos() {
 
     // Los límites del cielo que se ve a esa distancia
     const lejos = camera.position.z - Z;
-    const mitadAlto = Math.tan(MathUtils.degToRad(camera.fov / 2)) * lejos;
-    const mitadAncho = mitadAlto * (size.width / size.height);
+    const bordes = bordesVisibles(camera, size.width / size.height);
+    const centro = ((bordes.izquierda + bordes.derecha) / 2) * lejos;
+    const mitadAncho = ((bordes.derecha - bordes.izquierda) / 2) * lejos;
+    const techo = camera.position.y + bordes.arriba * lejos * 0.88;
     const cohete = (fuerza, lugar) =>
       e.estallidos.push(
         piro.lanzar({
-          x: azar(-0.9, 0.9) * mitadAncho,
-          y: azar(72, 145),
+          x: centro + azar(-0.9, 0.9) * mitadAncho,
+          y: azar(72, techo),
           z: Z + azar(-12, 12),
           ahora,
           fuerza,
@@ -66,7 +69,7 @@ export default function Fuegos() {
       for (let i = 0; i < (pedido.chorros ?? 0); i++) {
         const parte = (i + 0.5) / pedido.chorros; // repartidos a lo ancho
         piro.chorro({
-          x: MathUtils.lerp(-0.35, 0.95, parte) * mitadAncho,
+          x: centro + MathUtils.lerp(-0.35, 0.95, parte) * mitadAncho,
           z: Z,
           ahora,
         });
@@ -99,7 +102,7 @@ export default function Fuegos() {
       l.color.copy(b.color);
       l.position.set(b.x * 0.4, b.y, -40);
       l.intensity = 2.2 * b.fuerza;
-      sonarEstallido({ lado: b.x / mitadAncho, fuerza: b.fuerza });
+      sonarEstallido({ lado: (b.x - centro) / mitadAncho, fuerza: b.fuerza });
       return false;
     });
   });

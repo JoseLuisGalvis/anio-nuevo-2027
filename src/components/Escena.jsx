@@ -3,6 +3,7 @@ import { Stars } from "@react-three/drei";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import { CONFIG } from "../config/escena";
 import Agua from "./Agua";
+import Camara from "./Camara";
 import Cartel from "./Cartel";
 import Ciudad from "./Ciudad";
 import Costa from "./Costa";
@@ -17,8 +18,8 @@ export default function Escena() {
     <Canvas
       dpr={[1, 1.6]}
       camera={{ position: camara.posicion, fov: camara.fov }}
-      onCreated={({ camera }) => camera.lookAt(...camara.mira)}
     >
+      <Camara />
       <color attach="background" args={[colores.noche]} />
       <fog attach="fog" args={[colores.niebla, 150, 900]} />
 
